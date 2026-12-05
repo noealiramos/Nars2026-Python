@@ -92,14 +92,14 @@ def ver_tareas(lista_tareas):
     """Muestra todas las tareas con su estado, descripción e ID."""
     if len(lista_tareas) == 0:
         print("No hay tareas registradas")
-        return
-    print("\n--- LISTA DE TAREAS ---")
-    for numero, tarea in enumerate(lista_tareas, 1):
-        if tarea["completada"]:
-            icono = "✅"
-        else:
-            icono = "⬜"
-        print(f"{numero}. {icono} {tarea['descripcion']} (ID: {tarea['id']})")
+    else:
+        print("\n📋 LISTA DE TAREAS")
+        for numero, tarea in enumerate(lista_tareas, 1):
+            if tarea["completada"]:
+                estado = "✅"
+            else:
+                estado = "⬜"
+            print(f"{numero}. {estado} {tarea['descripcion']} (ID: {tarea['id']})")
 
 
 # TODO 7: Define marcar_completada(lista_tareas): si no hay tareas avisa y
@@ -111,8 +111,7 @@ def marcar_completada(lista_tareas):
         print("No hay tareas registradas")
         return
     ver_tareas(lista_tareas)
-    indice = obtener_numero("Número de la tarea a completar: ",
-                            minimo=1, maximo=len(lista_tareas))
+    indice = obtener_numero("Número de la tarea a completar: ", minimo=1, maximo=len(lista_tareas))
     lista_tareas[indice - 1]["completada"] = True
     print(f"✅ Tarea '{lista_tareas[indice - 1]['descripcion']}' marcada como completada.")
 
@@ -125,8 +124,7 @@ def eliminar_tarea(lista_tareas):
         print("No hay tareas registradas")
         return
     ver_tareas(lista_tareas)
-    indice = obtener_numero("Número de la tarea a eliminar: ",
-                            minimo=1, maximo=len(lista_tareas))
+    indice = obtener_numero("Número de la tarea a eliminar: ", minimo=1, maximo=len(lista_tareas))
     eliminada = lista_tareas.pop(indice - 1)
     print(f"🗑️ Tarea eliminada: '{eliminada['descripcion']}' (ID: {eliminada['id']})")
 
@@ -139,19 +137,17 @@ def mostrar_estadisticas(lista_tareas):
     completadas = 0
     for tarea in lista_tareas:
         if tarea["completada"]:
-            completadas = completadas + 1
+            completadas += 1
     pendientes = total - completadas
-
-    print("\n--- ESTADÍSTICAS ---")
-    print(f"Total de tareas: {total}")
-    print(f"Completadas:     {completadas}")
-    print(f"Pendientes:      {pendientes}")
-    # BONUS: porcentaje de progreso
+    print("\n📊 ESTADÍSTICAS")
+    print(f"Total: {total}")
+    print(f"Completadas: {completadas}")
+    print(f"Pendientes: {pendientes}")
     if total > 0:
         porcentaje = completadas / total * 100
+        print(f"Progreso: {porcentaje:.1f}%")
     else:
-        porcentaje = 0
-    print(f"Progreso:        {porcentaje:.1f}%")
+        print("Progreso: 0.0%")
 
 
 # Función extra (UI): pausa para que el usuario lea el resultado antes de limpiar
